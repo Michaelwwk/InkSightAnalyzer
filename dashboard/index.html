@@ -4,23 +4,42 @@
 header{background:linear-gradient(120deg,var(--navy),var(--teal));color:#fff;padding:28px 20px}header h1{margin:0 0 6px;font-size:26px}header p{margin:0;opacity:.92;max-width:900px}
 main{max-width:1080px;margin:0 auto;padding:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:16px 0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.kpi{font-size:30px;font-weight:700;color:var(--navy)}.lab{color:var(--mut);font-size:13px}
-h2{color:var(--navy);margin:26px 0 10px}.bar-row{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
-.track{background:#e6eef3;border-radius:6px;height:18px}.fill{background:var(--teal);height:18px;border-radius:6px;transition:width .4s}
-button{background:var(--navy);color:#fff;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;margin-right:8px}button.alt{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}.note{background:#fff8e6;border:1px solid #ecd9a0;border-radius:10px;padding:12px 14px;font-size:14px}
+h2{color:var(--navy);margin:26px 0 10px}.bar-row{display:grid;grid-template-columns:260px 1fr 70px;gap:10px;align-items:center;margin:7px 0;font-size:14px}
+@media(max-width:640px){.bar-row{grid-template-columns:140px 1fr 55px}}
+.track{background:#e6eef3;border-radius:6px;height:18px}.fill{background:var(--teal);height:18px;border-radius:6px}.fill.alt{background:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.step{background:#e8f3f5;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}.arrow{color:var(--teal);font-weight:700}
-footer{color:var(--mut);font-size:13px;padding:20px;text-align:center}</style></head><body>
+a{color:var(--teal)}footer{color:var(--mut);font-size:13px;padding:20px;text-align:center}</style></head><body>
 <header><h1>InkSightAnalyzer</h1><p>Aspect-based sentiment analysis for HP printer/ink reviews · DistilBERT + Facebook-BART</p></header><main>
 <div class="grid">
-<div class="card"><div class="kpi">ABSA</div><div class="lab">Aspect-based sentiment analysis</div></div>
-<div class="card"><div class="kpi">DistilBERT</div><div class="lab">Multi-aspect classification</div></div>
-<div class="card"><div class="kpi">FB-BART</div><div class="lab">NLI sentiment analysis</div></div>
-<div class="card"><div class="kpi">Streamlit</div><div class="lab">Deployed app</div></div></div>
-<h2>Business objective</h2><div class="card"><p>For HP Inc's printer and ink-cartridge business, customer feedback arrives via Amazon, Walmart, Office Depot and surveys — valuable but mixed positive/negative/neutral at scale. This team project (Ang Mei Chi, Darius Chan Yak Weng, Lee Kuan Teng Roy, Liu Wudi, Michael Wong Wai Kit) systematically analyses that sentiment <b>by aspect</b>, so product teams see what customers praise or fault, not just an overall score.</p></div>
-<h2>Pipeline</h2><div class="card pipe"><span class="step">Reviews from retail channels</span><span class="arrow">→</span><span class="step">EDA &amp; processing (sandbox)</span><span class="arrow">→</span><span class="step">DistilBERT aspect classification</span><span class="arrow">→</span><span class="step">Facebook-BART NLI sentiment</span><span class="arrow">→</span><span class="step">Streamlit app + CSV upload/download</span></div>
-<h2>Deployed models</h2><div class="card"><table><tr><th>Model</th><th>Job</th></tr><tr><td>DistilBERT (fine-tuned, Hugging Face)</td><td>Multi-aspect classification of review text</td></tr><tr><td>Facebook BART-large-MNLI</td><td>Sentiment analysis via natural-language inference</td></tr></table></div>
-<div class="note"><b>Attribution &amp; verification:</b> public fork of wd686/InkSightAnalyzer; Michael is one of five contributors. Dataset size and model metrics from the Project Summary will be added after verification — none are estimated here.</div>
+<div class="card"><div class="kpi">4</div><div class="lab">Key aspects: Price, Customer Service, Product Quality, Delivery</div></div>
+<div class="card"><div class="kpi">~94%</div><div class="lab">Single-aspect DistilBERT classification accuracy</div></div>
+<div class="card"><div class="kpi">&gt;75%</div><div class="lab">Multilabel classifier — all metrics, training and testing</div></div>
+<div class="card"><div class="kpi">Jun 23–Apr 24</div><div class="lab">Review &amp; survey data period</div></div></div>
+
+<h2>Business objective</h2><div class="card"><p>For HP Inc's printer and ink-cartridge business, customer feedback arrives via Amazon, Walmart, Office Depot, Staples, HP US and HP Smart App surveys — valuable but mixed positive, negative and neutral at scale. The project systematically analyses that sentiment <b>by aspect</b>, so product, marketing and support teams can see what customers praise or fault and act on pain points, rather than relying on a single overall score. Existing signals were star ratings (1–5) and Likelihood to Recommend (0–10), grouped as positive at ≥4 stars / ≥6 LTR.</p></div>
+
+<h2>Data &amp; aspect design</h2><div class="card"><p>The original dataset covered June 2023 to April 2024; training and testing used data prior to March 2024 and April 2024 was held out for validation, keeping the evaluation recent. Modelling was filtered to English survey language, and ten original aspect labels (brand loyalty, cartridge problem, cost, customer experience, general satisfaction, Instant Ink, logistics, print quality, printer hardware, others) were consolidated into four key aspects: <b>Price, Customer Service, Product Quality and Delivery</b>. More than 75% of reviews focused on a single aspect, which shaped the modelling: a multiclass classifier first, then a multilabel classifier so multi-aspect reviews were not excluded.</p></div>
+
+<h2>Pipeline</h2><div class="card pipe"><span class="step">Reviews &amp; survey verbatim</span><span class="arrow">→</span><span class="step">EDA, English filter, 10 → 4 aspects</span><span class="arrow">→</span><span class="step">DistilBERT multilabel aspect classification</span><span class="arrow">→</span><span class="step">Facebook-BART NLI sentiment per aspect</span><span class="arrow">→</span><span class="step">Streamlit: Past Trends + Sentiment Analyzer, CSV upload/download</span></div>
+
+<h2>What the team tested — and what won</h2><div class="card">
+<p>An end-to-end zero-shot NLI approach (Facebook BART-large-MNLI, DeBERTa-v3 and RoBERTa cross-encoder compared) identified aspects poorly, with very low recall — missed aspects would mean missed insights, and the errors cascaded into sentiment. A lexico-syntactic spaCy approach needed handcrafted rules and missed implicit aspects (for example, “it took more than a week to receive them” implies Delivery without naming it). The team therefore moved to a <b>modular system</b>: fine-tune for aspect identification, then run sentiment per identified aspect.</p>
+<div class="bar-row"><span>Single-aspect DistilBERT accuracy</span><div class="track"><div class="fill" style="width:94%"></div></div><b>~94%</b></div>
+<div class="bar-row"><span>Multilabel DistilBERT (all metrics, train &amp; test)</span><div class="track"><div class="fill" style="width:75%"></div></div><b>&gt;75%</b></div>
+<div class="bar-row"><span>Sentiment, ML approach (Naive Bayes / SVM)</span><div class="track"><div class="fill alt" style="width:80%"></div></div><b>~80%</b></div>
+<div class="bar-row"><span>Sentiment, lexicon approach (TextBlob / VADER)</span><div class="track"><div class="fill alt" style="width:60%"></div></div><b>~60%</b></div>
+<p class="lab">DistilBERT fine-tuning: distilbert-base-uncased, Adam, learning rate 5×10<sup>−5</sup>, batch size 16, 3 epochs, 80/20 train/test split. The ML sentiment figure used about 1,000 annotated samples at an 80:20 split. For multi-aspect sentiment the team also compared BERT sequence classification, Llama 3.1, Facebook BART and DeBERTa zero-shot; BART gave impressive, consistently formatted output and was selected for the final model. Sentiment performance was evaluated on single-aspect reviews because no labelled multi-aspect sentiment data was available.</p></div>
+
+<h2>Deployed model &amp; app</h2><div class="card"><table><tr><th>Module</th><th>Job</th></tr>
+<tr><td>Fine-tuned DistilBERT multilabel classifier</td><td>Identifies which of the four aspects each review mentions; multi-aspect reviews are split into one row per aspect</td></tr>
+<tr><td>Facebook BART-large-MNLI</td><td>Positive/negative sentiment for each identified aspect, via natural-language inference</td></tr></table>
+<p>The Streamlit app has two pages — <b>Past Trends</b> and <b>Sentiment Analyzer</b> — with word-cloud and treemap visualisations and two downloadable output tables (aspect–sentiment pairs per review, and aspect counts with sentiment scores). To keep Past Trends fast, the team pre-generated visualisation dataframes under 2.5 MB instead of processing the 101.2 MB source file on the fly.</p></div>
+
+<h2>Design considerations</h2><div class="card"><p>Star ratings and LTR scores did not always agree with the sentiment in the text, and treating them as proxies for one another introduced label noise; some reviews were ambiguous or neutral and hard to group cleanly. Modelling covered English reviews only, so Spanish and French feedback would need translation with some loss of nuance. Reviews covering multiple purchased products could not be attributed per product, and there was no labelled data for sentiment across multiple aspects — the main gap the team identified for future work, alongside establishing earlier baseline models for comparison.</p></div>
+
+<h2>Team &amp; attribution</h2><div class="card"><p>A five-person team project (EBA5004 Graduate Certificate in Practical Language Processing, presented 27 October 2024) by Ang Mei Chi, Darius Chan Yak Weng, Lee Kuan Teng Roy, Liu Wudi and Michael Wong Wai Kit. Michael's repository is a public fork of the team repository, <a href="https://github.com/wd686/InkSightAnalyzer/blob/main/Project%20Summary.pdf">wd686/InkSightAnalyzer</a>; fine-tuned models are hosted on <a href="https://huggingface.co/nusebacra">Hugging Face (nusebacra)</a> and the app is deployed on <a href="https://inksightanalyzer.streamlit.app/">Streamlit</a>.</p>
+<p class="lab">Sources: repository README.md and Project Summary.pdf (“InkSight Analyzer — Fresh Ink on Insights”), models/ and pages/ code.</p></div>
 </main>
 <footer>Interactive project dashboard by Michael Wong Wai Kit · Figures are taken from the project repository files cited on this page; no external data.</footer>
-<script>document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{let e=document.getElementById(b.dataset.toggle);e.style.display=e.style.display==='none'?'block':'none'})</script>
 </body></html>
