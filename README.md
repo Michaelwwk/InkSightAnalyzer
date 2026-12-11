@@ -1,6 +1,6 @@
-> ## 📊 [View the interactive dashboard](https://raw.githack.com/Michaelwwk/InkSightAnalyzer/main/dashboard/index.html)
+> ## 📊 [View the project summary](https://raw.githack.com/Michaelwwk/InkSightAnalyzer/main/dashboard/index.html)
 >
-> Opens the rendered dashboard directly in your browser — objective, pipeline, models, charts and outcomes. (Source: [`dashboard/index.html`](dashboard/index.html))
+> Opens the project summary directly in your browser — objective, pipeline, models, charts and outcomes.
 
 <img src="https://github.com/wd686/InkSightAnalyzer/blob/main/images/group_logo.jpg" width="170" height="170">
 
